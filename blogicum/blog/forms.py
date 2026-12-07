@@ -22,7 +22,6 @@ class ProfileEditForm(forms.ModelForm):
 
 
 class PostForm(forms.ModelForm):
-
     class Meta:
         model = Post
         fields = (
@@ -33,6 +32,13 @@ class PostForm(forms.ModelForm):
             'location',
             'image',
         )
+        widgets = {
+            'pub_date': forms.DateTimeInput(
+                attrs={
+                    'type': 'datetime-local',
+                }
+            ),
+        }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
